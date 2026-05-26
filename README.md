@@ -1,10 +1,9 @@
-# JMARK Marketing AI Command Center
+# Marketing AI Command Center
 
-> Built by Shweta Kataria | May 2026 | Portfolio Project
+> Built by Shweta Kataria | May 2026
 
-An AI-powered marketing automation tool built specifically for 
-JMARK's Digital Marketing Strategist role. Demonstrates how a 
-lean marketing team can use custom AI agents to automate 
+An AI-powered marketing automation tool that demonstrates how 
+lean marketing teams can use custom AI agents to automate 
 repeatable tasks — content drafting, sentiment analysis, and 
 campaign planning.
 
@@ -16,14 +15,15 @@ campaign planning.
 
 ---
 
-## The Business Problem
+## The Problem
 
-JMARK's job description calls for someone who can "develop and 
-deploy a suite of custom AI agents designed to automate social 
-media posting, sentiment analysis, and content drafting." 
+Marketing teams spend hours every week on repeatable tasks —
+drafting social posts, responding to comments, building content 
+calendars. These tasks don't require creative judgment every 
+single time. They're perfect candidates for AI automation.
 
-This tool is a working prototype of exactly that — built before 
-the interview to show what I'd actually build, not just describe.
+This tool demonstrates what that automation looks like in 
+practice for a B2B managed IT services brand.
 
 ---
 
@@ -34,35 +34,36 @@ the interview to show what I'd actually build, not just describe.
 time sink in social media management.
 
 **Solution:** Paste any topic or company update — get three 
-LinkedIn post variations in JMARK's brand voice instantly. 
-One educational, one conversational, one thought leadership.
+LinkedIn post variations in the brand voice instantly. One 
+educational, one conversational, one thought leadership.
 
-**Time saved:** From 45 minutes of drafting to 10 seconds.
+**Impact:** From 45 minutes of drafting to 10 seconds.
 
 ---
 
 ### 2. Sentiment Analyzer
-**Problem:** As JMARK's digital presence grows, manually reading 
-and responding to every comment and review doesn't scale.
+**Problem:** As a brand's digital presence grows, manually 
+reading and responding to every comment doesn't scale.
 
 **Solution:** Paste any comments or reviews — get sentiment 
 categorization, key theme extraction, and a brand-appropriate 
-draft response. Aligned to JMARK's six core values.
+draft response aligned to company values.
 
-**Time saved:** Reputation management at scale without 
+**Impact:** Reputation management at scale without 
 additional headcount.
 
 ---
 
 ### 3. Content Calendar Generator
-**Problem:** Building a monthly content calendar manually takes 
-hours and often lacks strategic structure.
+**Problem:** Building a monthly content calendar manually 
+takes hours and often lacks strategic structure.
 
-**Solution:** Input a campaign focus and target audience — get 
-a structured two-week LinkedIn content plan with content types, 
-topics, and post ideas mapped to JMARK's industry verticals.
+**Solution:** Input a campaign focus and target audience — 
+get a structured two-week LinkedIn content plan with content 
+types, topics, and post ideas mapped to specific industry 
+verticals.
 
-**Time saved:** From hours of planning to minutes.
+**Impact:** From hours of planning to minutes.
 
 ---
 
@@ -71,15 +72,50 @@ topics, and post ideas mapped to JMARK's industry verticals.
 Each tool sends two things to GPT-4o via the OpenAI API:
 
 **System prompt** — invisible instructions that lock the model 
-into JMARK's brand voice, core values, and industry context 
-before generating anything.
+into the brand voice, core values, and industry context before 
+generating anything.
 
 **User prompt** — the marketer's actual input, combined with 
 specific format instructions.
 
 The quality of AI output is only as good as the instructions 
-you give it. The strategic thinking is in the prompts — the 
-code is just the container.
+you give it. The strategic thinking lives in the prompts — 
+the code is the container.
+
+---
+
+## Key Design Decisions
+
+**Why brand voice in the system prompt?**
+Generic AI output sounds generic. Encoding the brand's 
+personality, values, and tone directly into the system prompt 
+means every output is shaped by who the company actually is — 
+not a template.
+
+**Why three separate tools instead of one?**
+Each task has a different input, output, and use case. Keeping 
+them separate makes the tool faster and easier to use — a 
+social media manager can go straight to what they need without 
+navigating irrelevant features.
+
+**Why vanilla JS and no framework?**
+Portability. A single HTML file runs in any browser, deploys 
+instantly to GitHub Pages, and requires zero setup. The goal 
+was a working demo, not a production app.
+
+---
+
+## What a Production Version Would Include
+
+- CRM integration — leads from social automatically captured
+- Scheduled automation — posts drafted and queued without 
+  manual input
+- Analytics layer — track which AI-drafted posts perform best 
+  and retrain prompts accordingly
+- n8n or Make.com workflow — fully automated pipeline from 
+  trigger to published post
+- Multi-brand support — manage multiple company voices 
+  from one dashboard
 
 ---
 
@@ -88,17 +124,6 @@ code is just the container.
 - OpenAI GPT-4o API
 - HTML / CSS / JavaScript
 - No frameworks, no installs — runs in any browser
-
----
-
-## What I'd Build Next
-
-If hired, this prototype would evolve into:
-
-- Connected to JMARK's CRM — leads from social automatically captured
-- Scheduled automation — posts drafted and queued without manual input
-- Analytics layer — track which AI-drafted posts perform best and retrain prompts accordingly
-- n8n or Make.com workflow — fully automated pipeline from trigger to published post
 
 ---
 
@@ -112,8 +137,7 @@ If hired, this prototype would evolve into:
 
 ## About
 
-Built by **Shweta Kataria** as part of a job application audit 
-for JMARK's Digital Marketing Strategist role.
+Built by **Shweta Kataria**
 
 [Portfolio](https://shweta-kataria.github.io) · 
 [LinkedIn](https://www.linkedin.com/in/shwetakataria2510/) · 

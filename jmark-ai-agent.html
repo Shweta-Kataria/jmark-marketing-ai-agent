@@ -1,0 +1,199 @@
+<!-- 
+  JMARK Marketing AI Command Center
+  Built by Shweta Kataria — May 2026
+  Portfolio project demonstrating AI agent development
+  for JMARK's Digital Marketing Strategist role.
+  
+  Tools: OpenAI GPT-4o API, HTML, CSS, JavaScript
+  Contact: kshwetakataria@gmail.com
+-->
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JMARK Marketing AI Agent</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f5f5f5; color: #1a1a1a; }
+    
+    .header { background: #0a2540; color: white; padding: 24px 40px; }
+    .header h1 { font-size: 20px; font-weight: 600; }
+    .header p { font-size: 13px; opacity: 0.7; margin-top: 4px; }
+
+    .tabs { display: flex; gap: 0; background: #fff; border-bottom: 1px solid #e0e0e0; padding: 0 40px; }
+    .tab { padding: 14px 24px; font-size: 14px; cursor: pointer; border-bottom: 2px solid transparent; color: #666; }
+    .tab.active { border-bottom: 2px solid #0a2540; color: #0a2540; font-weight: 500; }
+
+    .content { padding: 32px 40px; max-width: 860px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .panel h2 { font-size: 18px; font-weight: 500; margin-bottom: 6px; }
+    .panel p { font-size: 13px; color: #666; margin-bottom: 20px; }
+
+    label { font-size: 13px; font-weight: 500; display: block; margin-bottom: 6px; }
+    textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical; }
+    input[type="text"] { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    
+    .btn { background: #0a2540; color: white; border: none; padding: 12px 28px; border-radius: 8px; font-size: 14px; cursor: pointer; margin-top: 16px; }
+    .btn:hover { background: #0d3060; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .output { margin-top: 28px; }
+    .output-label { font-size: 12px; font-weight: 500; color: #666; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+    .result-card { background: white; border: 1px solid #e0e0e0; border-radius: 10px; padding: 20px; margin-bottom: 12px; position: relative; }
+    .result-card p { font-size: 14px; line-height: 1.7; color: #1a1a1a; white-space: pre-wrap; }
+    .copy-btn { position: absolute; top: 12px; right: 12px; font-size: 12px; color: #0a2540; cursor: pointer; border: 1px solid #ddd; border-radius: 6px; padding: 4px 10px; background: white; }
+    .copy-btn:hover { background: #f0f0f0; }
+
+    .loading { font-size: 14px; color: #666; margin-top: 16px; display: none; }
+    .api-bar { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; font-size: 13px; }
+    .api-bar input { margin-top: 8px; background: white; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>JMARK Marketing AI Command Center</h1>
+    <p>AI-powered tools for social content, sentiment analysis, and campaign planning</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('social')">Social Post Generator</div>
+    <div class="tab" onclick="switchTab('sentiment')">Sentiment Analyzer</div>
+    <div class="tab" onclick="switchTab('calendar')">Content Calendar</div>
+  </div>
+
+  <div class="content">
+
+    <div class="api-bar">
+      <label>OpenAI API Key (stays in your browser only)</label>
+      <input type="text" id="apiKey" placeholder="sk-proj-..." />
+    </div>
+
+    <!-- PANEL 1: Social Posts -->
+    <div class="panel active" id="panel-social">
+      <h2>Social Post Generator</h2>
+      <p>Paste any topic, URL content, or idea — get 3 LinkedIn post variations in JMARK's brand voice.</p>
+      <label>Topic or content to post about</label>
+      <textarea id="social-input" rows="5" placeholder="e.g. JMARK was just ranked top 100 MSP in North America for the 3rd year running..."></textarea>
+      <button class="btn" onclick="generatePosts()">Generate Posts</button>
+      <div class="loading" id="social-loading">Drafting posts...</div>
+      <div class="output" id="social-output"></div>
+    </div>
+
+    <!-- PANEL 2: Sentiment -->
+    <div class="panel" id="panel-sentiment">
+      <h2>Sentiment Analyzer</h2>
+      <p>Paste social comments, reviews, or emails — get sentiment analysis and suggested brand responses.</p>
+      <label>Paste comments or feedback</label>
+      <textarea id="sentiment-input" rows="5" placeholder="Paste LinkedIn comments, Google reviews, or any customer feedback here..."></textarea>
+      <button class="btn" onclick="analyzeSentiment()">Analyze Sentiment</button>
+      <div class="loading" id="sentiment-loading">Analyzing...</div>
+      <div class="output" id="sentiment-output"></div>
+    </div>
+
+    <!-- PANEL 3: Calendar -->
+    <div class="panel" id="panel-calendar">
+      <h2>Content Calendar Generator</h2>
+      <p>Enter a campaign focus and target audience — get a 2-week LinkedIn content plan.</p>
+      <label>Campaign focus</label>
+      <input type="text" id="calendar-campaign" placeholder="e.g. Cybersecurity awareness for healthcare clients" />
+      <br/><br/>
+      <label>Target audience</label>
+      <input type="text" id="calendar-audience" placeholder="e.g. IT directors and CFOs at mid-size healthcare companies" />
+      <button class="btn" onclick="generateCalendar()">Generate Calendar</button>
+      <div class="loading" id="calendar-loading">Building your calendar...</div>
+      <div class="output" id="calendar-output"></div>
+    </div>
+
+  </div>
+
+<script>
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'))
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'))
+    event.target.classList.add('active')
+    document.getElementById('panel-' + tab).classList.add('active')
+  }
+
+  function getKey() {
+    return document.getElementById('apiKey').value.trim()
+  }
+
+  async function callOpenAI(systemPrompt, userMessage, loadingId) {
+    const key = getKey()
+    if (!key) { alert('Please enter your OpenAI API key first.'); return null; }
+    document.getElementById(loadingId).style.display = 'block'
+    try {
+      const res = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+        body: JSON.stringify({
+          model: 'gpt-4o',
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userMessage }
+          ],
+          max_tokens: 1000
+        })
+      })
+      const data = await res.json()
+      document.getElementById(loadingId).style.display = 'none'
+      return data.choices[0].message.content
+    } catch(e) {
+      document.getElementById(loadingId).style.display = 'none'
+      alert('API error — check your key and credits.')
+      return null
+    }
+  }
+
+  function renderCards(containerId, content) {
+    const container = document.getElementById(containerId)
+    container.innerHTML = '<div class="output-label">Results</div>'
+    const card = document.createElement('div')
+    card.className = 'result-card'
+    card.innerHTML = `<p>${content}</p><button class="copy-btn" onclick="copyText(this)">Copy</button>`
+    container.appendChild(card)
+  }
+
+  function copyText(btn) {
+    const text = btn.previousElementSibling.innerText
+    navigator.clipboard.writeText(text)
+    btn.innerText = 'Copied!'
+    setTimeout(() => btn.innerText = 'Copy', 2000)
+  }
+
+  async function generatePosts() {
+    const input = document.getElementById('social-input').value
+    if (!input) { alert('Please enter a topic first.'); return; }
+    const system = `You are a social media strategist for JMARK, a leading managed IT services company based in Springfield, Missouri. JMARK's brand voice is: warm, people-first, confident but not arrogant, practical, and occasionally fun. Their tagline is "People First. Technology Second." Write LinkedIn posts that sound human and authentic — never corporate or salesy.`
+    const user = `Write 3 different LinkedIn post variations about the following topic. Label them Post 1, Post 2, Post 3. Make each one distinct: one educational, one conversational/storytelling, one thought leadership. Each post should be under 200 words and end with a relevant question or CTA.\n\nTopic: ${input}`
+    const result = await callOpenAI(system, user, 'social-loading')
+    if (result) renderCards('social-output', result)
+  }
+
+  async function analyzeSentiment() {
+    const input = document.getElementById('sentiment-input').value
+    if (!input) { alert('Please paste some comments first.'); return; }
+    const system = `You are a brand reputation analyst for JMARK, a managed IT services company. JMARK's values are: Honesty, Passion, Teamwork, Excellence, Accountability, and Fun. Their tone is warm, professional, and people-first.`
+    const user = `Analyze the sentiment of the following comments. For each one: 1) Label it Positive, Negative, or Neutral. 2) Identify the key theme in one sentence. 3) Draft a short, authentic brand response JMARK could use.\n\nComments:\n${input}`
+    const result = await callOpenAI(system, user, 'sentiment-loading')
+    if (result) renderCards('sentiment-output', result)
+  }
+
+  async function generateCalendar() {
+    const campaign = document.getElementById('calendar-campaign').value
+    const audience = document.getElementById('calendar-audience').value
+    if (!campaign || !audience) { alert('Please fill in both fields.'); return; }
+    const system = `You are a content strategist for JMARK, a managed IT services company. You create strategic LinkedIn content calendars that balance education, trust-building, and lead generation. JMARK serves industries like banking, healthcare, manufacturing, and hospitality.`
+    const user = `Create a 2-week LinkedIn content calendar for the following campaign. Format it as a clear day-by-day plan with: Day, Content Type, Topic, and a one-sentence post idea.\n\nCampaign focus: ${campaign}\nTarget audience: ${audience}`
+    const result = await callOpenAI(system, user, 'calendar-loading')
+    if (result) renderCards('calendar-output', result)
+  }
+
+</script>
+</body>
+</html>
